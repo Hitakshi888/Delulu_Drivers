@@ -224,3 +224,51 @@ frame();
     const css=document.createElement('style');
     css.textContent='#dr{position:fixed;top:62px;left:50%;transform:translateX(-50%);width:210px;background:#101828dd;border-radius:10px;padding:6px 10px;font:700 12px system-ui;text-align:center}#dr meter{width:120px}#tools{position:fixed;top:182px;left:50%;transform:translateX(-50%);display:flex;gap:6px}#tools button{font:700 14px system-ui;padding:8px 11px;border-radius:8px;background:#101828dd;color:#fff;border:1px solid #8fa4ff;touch-action:none}#tools .on{background:#ffb000;color:#000}#shop button{font-size:13px;padding:8px;margin:4px}';
     document.head.append(css);
+
+    // Best times, race records, final results and live standings
+let memBest=[],bests=[],shown=-1,memRecords=[];
+
+function bestTimes(t){
+  let b=memBest;
+  try{b=JSON.parse(localStorage.getItem('neonRushBest'))||b;}catch(e){}
+  b=(t?[...b,t]:b).sort((x,y)=>x-y).slice(0,5);memBest=b;
+  try{localStorage.setItem('neonRushBest',JSON.stringify(b));}catch(e){}
+  return b;
+}
+
+function standings(){
+  return [{n:'Diksha',s:me.s,t:me.time},...rivals.map((r,i)=>({n:names[i],s:r.s,t:r.time}))]
+    .sort((a,b)=>me.out&&(a.n=='Diksha'||b.n=='Diksha')?(a.n=='Diksha'?1:-1):a.t&&b.t?a.t-b.t:a.t?-1:b.t?1:b.s-a.s);
+}
+
+function showBoard(){
+  if(shown==done)return;shown=done;
+  const row=(c,i)=>`<tr class="${c.n=='Diksha'?'you':''}"><td>${i+1}</td><td>${c.n}</td><td>${c.t?fmt(c.t):me.out?(c.n=='Diksha'?'crashed':'-'):'still racing'}</td></tr>`;
+  $('final').innerHTML='<h2>High Score Board</h2><h3>'+(standings()[0].t?'Winner: '+standings()[0].n+', time '+fmt(standings()[0].t):'Race leader: '+standings()[0].n)+'</h3><table>'+standings().map(row).join('')+'</table><p>Your best times: '+bests.map(fmt).join(', ')+'</p>';
+}
+
+function updateBoard(){
+  $('board').style.display=state=='race'||state=='count'?'block':'none';
+  const order=standings(),face={Diksha:'👩',RacerPro:'🧑',Speedster:'👨',ThunderX:'🧔',NovaRider:'👱',DriftKing:'🤴',PixelRacer:'🧑‍🚀',TurboGirl:'👧'};
+  $('board').innerHTML=order.map((c,i)=>`<div class="${c.n=='Diksha'?'you':''}"><b>${i+1}</b><span>${face[c.n]}</span><span>${c.n}</span><span>${i?'+'+Math.max(0,(order[0].s-c.s)/40).toFixed(2):fmt(raceT)}</span></div>`).join('');
+}
+
+function records(){
+  try{return JSON.parse(localStorage.getItem('neonRushRecords'))||memRecords;}catch(e){return memRecords;}
+}
+
+function saveRecord(place){
+  const w=standings()[0];
+  memRecords=[{d:new Date().toLocaleDateString(),w:w.n,wt:w.t,p:place,t:me.time},...records()].slice(0,10);
+  try{localStorage.setItem('neonRushRecords',JSON.stringify(memRecords));}catch(e){}
+}
+
+document.getElementById('rec').onclick=()=>{
+  const box=$('records'),list=records();
+  box.hidden=!box.hidden;
+  $('rec').textContent=box.hidden?'Records':'Hide records';
+  $('rec').blur();
+  box.innerHTML=list.length?'<table><tr><th>Date</th><th>Winner</th><th>Winning time</th><th>Your place</th><th>Your time</th></tr>'
+    +list.map(r=>`<tr><td>${r.d}</td><td>${r.w}</td><td>${r.wt?fmt(r.wt):'-'}</td><td>${r.p}</td><td>${r.t?fmt(r.t):'-'}</td></tr>`).join('')+'</table>'
+    :'No records yet. Finish a race to add one.';
+};
