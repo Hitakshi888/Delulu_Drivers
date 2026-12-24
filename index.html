@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>NEON RUSH</title>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hud" id="top"><span id="pos"></span><span id="dist"></span></div>
+<div class="hud" id="bar"><div id="fill"></div></div>
+<div class="hud" id="clock">0:00.00</div>
+<div class="hud" id="dial"><div><b id="gear">N</b><span id="kmh">0</span>km/h</div></div>
+<div class="hud" id="count"></div>
+<div class="hud" id="board"></div>
+<div id="flash"></div>
+<div id="rotate">↻<br>Turn your phone sideways to race</div>
+<div id="screen"><h1 id="title">NEON RUSH</h1><p id="msg">W accelerate, S brake, A/D steer (arrows work too), hold S to reverse, Shift nitro, R restart.<br>On touch screens, turn the wheel to steer. ▲ ▼ (or . and ,) shift gears.<br>Space drift, Z/C blinkers, V view, M mute. Stop on red; refuel in green bays.<br>Beat four rivals over 3 km.</p><div id="final"></div><div id="records" hidden></div><button id="go">Start race</button><button id="rec">Records</button></div>
+<div id="touch"><div id="wheel" role="slider" aria-label="Steering wheel"></div><div id="shifter"><button id="gup" aria-label="Gear up">▲</button><button id="gdn" aria-label="Gear down">▼</button><button id="gmode">Auto</button></div><button class="round" id="nit" data-k="ShiftLeft">NITRO</button><button class="round" id="pause">❚❚</button>
+<div id="stats" class="panel"><h4>★ RACE STATS</h4><p id="st"></p></div>
+<div id="feat" class="panel"><h4>⚡ POWER-UPS</h4><div data-k="KeyX">🧴 Nitro (X)<b id="in"></b><i id="nbar"></i></div><div data-k="KeyE">🛡️ Shield (E)<b id="is"></b></div><div data-k="KeyQ">🧲 Magnet (Q)<b id="im"></b></div><div data-k="KeyF">⏳ Slow-Mo (F)<b id="iw"></b></div></div>
+<canvas id="map" width="180" height="100"></canvas>
+<div id="pads"><button data-k="KeyS">Brake</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
